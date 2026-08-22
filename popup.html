@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Medya Yakalayıcı</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1 class="title">Medya Yakalayıcı</h1>
+      </div>
+      <span id="videoCount" class="badge">0</span>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content">
+      <div id="emptyState" class="empty-state">
+        <div class="icon-pulse">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            <circle cx="9" cy="9" r="2"></circle>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+          </svg>
+        </div>
+        <p class="empty-title">Akış bulunamadı</p>
+        <p class="empty-desc">Sayfadaki videoyu oynatarak ağ trafiğini tetikleyin.</p>
+      </div>
+
+      <ul id="videoList" class="video-list"></ul>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="status-indicator"></span>
+      <span class="status-text">Ağ dinleniyor</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
