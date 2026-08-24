@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <title>Medya Yakalayıcı</title>
+  <title>Streamra</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -10,10 +10,38 @@
     <!-- Header -->
     <header class="header">
       <div class="brand">
-        <span class="brand-dot"></span>
-        <h1 class="title">Medya Yakalayıcı</h1>
+        <!-- Streamra Vektörel Logo -->
+        <svg class="brand-logo" viewBox="0 0 512 512" width="20" height="20" style="display: block; flex-shrink: 0;">
+          <defs>
+            <linearGradient id="streamraGradPopup" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#streamraGradPopup)" stroke-width="32" stroke-linecap="round">
+            <path d="M 120 160 A 180 180 0 0 1 392 160" stroke-opacity="0.35" />
+            <path d="M 160 210 A 130 130 0 0 1 352 210" stroke-opacity="0.7" />
+          </g>
+          <g fill="url(#streamraGradPopup)">
+            <rect x="236" y="160" width="40" height="150" rx="20" />
+            <path d="M 180 290 C 188 290 196 294 202 300 L 256 354 L 310 300 C 316 294 324 290 332 290 C 348 290 360 302 360 318 C 360 326 356 334 350 340 L 270 420 C 262 428 250 428 242 420 L 162 340 C 156 334 152 326 152 318 C 152 302 164 290 180 290 Z" />
+            <rect x="140" y="440" width="232" height="28" rx="14" />
+          </g>
+          <circle cx="256" cy="105" r="16" fill="#38bdf8" />
+        </svg>
+        <h1 class="title">Streamra</h1>
       </div>
-      <span id="videoCount" class="badge">0</span>
+      <div class="header-right">
+        <button id="openInTab" class="btn-open-tab" title="Yeni Sekmede Aç">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </button>
+        <span id="videoCount" class="badge">0</span>
+      </div>
     </header>
 
     <!-- Content Area -->
@@ -30,13 +58,32 @@
         <p class="empty-desc">Sayfadaki videoyu oynatarak ağ trafiğini tetikleyin.</p>
       </div>
 
+      <div id="sortBar" class="sort-bar" style="display: none;">
+        <button id="sortToggle" class="btn-sort" title="Sıralamayı Değiştir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+          <span id="sortLabel">Önce en yeni</span>
+        </button>
+      </div>
+
       <ul id="videoList" class="video-list"></ul>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-      <span class="status-indicator"></span>
-      <span class="status-text">Ağ dinleniyor</span>
+      <div class="footer-left">
+        <span class="status-indicator"></span>
+        <span class="status-text">Ağ dinleniyor</span>
+      </div>
+      <a href="https://sistemra.com?utm_source=streamra_extension&utm_medium=extension_footer&utm_campaign=streamra_app" target="_blank" rel="noopener noreferrer" class="footer-link">sistemra.com</a>
+      <button id="clearList" class="btn-clear" title="Listeyi Temizle" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </button>
     </footer>
   </div>
 

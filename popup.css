@@ -17,6 +17,10 @@
   padding: 0;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   width: 360px;
   background-color: var(--bg-primary);
@@ -34,6 +38,7 @@ body {
   flex-direction: column;
   min-height: 380px;
   max-height: 520px;
+  height: 100%;
 }
 
 /* Header */
@@ -66,6 +71,36 @@ body {
   letter-spacing: -0.01em;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-open-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-open-tab:hover {
+  background-color: var(--border);
+  color: var(--text-main);
+}
+
+.btn-open-tab svg {
+  width: 13px;
+  height: 13px;
+}
+
 .badge {
   background: var(--bg-tertiary);
   color: var(--text-muted);
@@ -90,6 +125,42 @@ body {
 .content::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 4px;
+}
+
+/* Sıralama Barı */
+.sort-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.btn-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-sort:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-main);
+}
+
+.btn-sort svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s ease;
+}
+
+.btn-sort.asc svg {
+  transform: rotate(180deg);
 }
 
 /* Empty State */
@@ -142,9 +213,8 @@ body {
   border-radius: var(--radius-md);
   padding: 10px 12px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
   transition:
     border-color 0.15s ease,
     transform 0.15s ease;
@@ -154,11 +224,20 @@ body {
   border-color: #334155;
 }
 
+.video-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
 .video-info {
   display: flex;
   flex-direction: column;
   gap: 4px;
   overflow: hidden;
+  flex: 1;
+  min-width: 0;
 }
 
 .video-format {
@@ -179,6 +258,19 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.video-detected-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.video-detected-time svg {
+  width: 10px;
+  height: 10px;
 }
 
 .btn-download {
@@ -213,6 +305,13 @@ body {
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
   gap: 6px;
 }
 
@@ -226,6 +325,68 @@ body {
 .status-text {
   font-size: 11px;
   color: var(--text-muted);
+}
+
+.footer-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.footer-link:hover {
+  opacity: 1;
+  color: var(--text-main);
+}
+
+/* Temizle Butonu */
+.btn-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background-color: var(--bg-tertiary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-clear:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+.btn-clear.confirm {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border-color: #f59e0b;
+  position: relative;
+}
+
+.btn-clear.confirm svg {
+  opacity: 0.3;
+}
+
+.btn-clear.confirm::after {
+  content: "?";
+  position: absolute;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn-clear svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 /* İlerleme Çubuğu Alanı */
@@ -268,6 +429,7 @@ body {
 
 .video-meta-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   align-items: center;
 }
@@ -290,11 +452,23 @@ body {
   stroke: var(--text-muted);
 }
 
+/* Skeleton Pill Animasyonu */
+.skeleton-pill {
+  height: 18px;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
 /* Kart butonları grubu */
 .card-actions {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 /* Önizleme Butonu */
@@ -326,6 +500,37 @@ body {
   background-color: var(--accent);
   color: #ffffff;
   border-color: var(--accent);
+}
+
+/* Kopyala Butonu */
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-copy:hover {
+  background-color: var(--border);
+  color: var(--text-main);
+}
+
+.btn-copy svg {
+  width: 13px;
+  height: 13px;
+}
+
+.btn-copy.copied {
+  background-color: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
 }
 
 /* Mini Player Kutusu */
